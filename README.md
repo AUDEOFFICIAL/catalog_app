@@ -11,15 +11,15 @@ The catalog page uses `LayoutBuilder`, so it picks a layout from the width it ac
 
 ## Screenshots
 
-### List (412 px wide)
+### List (below 600 px)
 
 ![List layout on a narrow screen](screenshots/list.png)
 
-### Two-column grid (720 px wide)
+### Two-column grid (600 to 839 px)
 
 ![Two-column grid](screenshots/grid_2_columns.png)
 
-### Three-column grid (1100 px wide)
+### Three-column grid (840 px and up)
 
 ![Three-column grid](screenshots/grid_3_columns.png)
 
