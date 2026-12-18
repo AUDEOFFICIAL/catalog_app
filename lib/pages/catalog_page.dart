@@ -59,13 +59,17 @@ class CatalogPage extends StatelessWidget {
             );
           }
 
+          final columns = width < 840 ? 2 : 3;
+          final cardWidth = (width - 24 - 12 * (columns - 1)) / columns;
+          final lineHeight = MediaQuery.textScalerOf(context).scale(16) * 1.5;
+
           return GridView.builder(
             padding: const EdgeInsets.all(12),
             gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: width < 840 ? 2 : 3,
+              crossAxisCount: columns,
               mainAxisSpacing: 12,
               crossAxisSpacing: 12,
-              childAspectRatio: 0.8,
+              mainAxisExtent: cardWidth * 3 / 4 + lineHeight * 2 + 40,
             ),
             itemCount: items.length,
             itemBuilder: (context, index) {
