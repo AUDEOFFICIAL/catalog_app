@@ -7,7 +7,7 @@ A two-screen Flutter product catalog. It shows a list on phones and a grid on wi
 
 ## Layout notes
 
-The catalog page uses `LayoutBuilder`, so it picks a layout from the width it actually gets, and the breakpoints follow the Material 3 window size classes. Below 600 px (compact) it shows a `ListView.builder` of `ProductTile`s, because a single column with a small thumbnail is the easiest to scan and tap on a phone. From 600 to 839 px (medium) it switches to a two-column `GridView.builder` of `ProductCard`s, and from 840 px up (expanded) it uses three columns, so wider screens show bigger pictures instead of long empty rows. Each card keeps its image at 4:3 with `AspectRatio` so pictures never stretch, and the grid row height is the image height plus room for two lines of text that grows with the system font size, so nothing overflows from 320 to 1400 px, even at 2x text. The detail page limits its content to 720 px wide so the image and description stay easy to read on large screens.
+I used LayoutBuilder so the catalog page checks how much width it has and picks a layout from that. The breakpoints are 600 and 840 pixels, which follow the Material 3 window sizes. Below 600 px, like on a phone, it shows a list because one column is easier to scroll and tap. From 600 to 839 px it shows a grid with two columns, and from 840 px up it shows three columns, so bigger screens can show more products with bigger pictures. The images keep the same shape so they don't stretch, and the cards are tall enough for their text so nothing overflows, even with a bigger font size.
 
 ## Screenshots
 
